@@ -100,6 +100,22 @@ itself had a problem (re-run).
 ### The Publish job failed
 - **"Get Pages site failed" or "Not Found"**: Pages is not switched on. **Settings, Pages, Source: GitHub Actions.**
 - **"Artifact not found"**: the Pipeline job failed or skipped; fix that first. Nothing is wrong with publishing itself.
+- **"No artifacts named github-pages were found"** right after a successful "Package the website" step: GitHub's
+  artifact list lagged a moment behind the upload. The job already waits 30 seconds and tries again by itself, so you
+  only see this as a failure if both tries failed; then treat it like the next item.
+- **"Fetching artifact metadata failed"**: GitHub's own service hiccuped for a moment. Check githubstatus.com, then start a
+  **new run** (see the next item), not a re-run.
+- **"Multiple artifacts named github-pages were unexpectedly found"**: someone used **Re-run failed jobs** on a run whose
+  publish job had already uploaded the website once, so the same run now holds two copies and Pages refuses to choose.
+  Nothing is broken. Start a fresh run: **Actions, Pipeline, Run workflow** (about a minute with the cache). Never use
+  Re-run on a failed publish; the old run is finished.
+
+### The PDF report is missing or old
+The publish jobs print the report page to `headway-report.pdf` with a headless Chromium. If that fails, the site still
+publishes and the download button quietly becomes a "Printable report" link, so nothing is lost. Open the run and look for
+the yellow warning **PDF report not built**; it says why (the browser would not install, or a page of the report has more
+content than fits). To reproduce it on your computer, from the `app` folder: `npx playwright install chromium` once, then
+`npm run build` and `npm run build:pdf`.
 
 ### The health job failed
 It adds the run to `health.json` on the `pipeline-health` branch. A permission error means that **Settings, Actions,

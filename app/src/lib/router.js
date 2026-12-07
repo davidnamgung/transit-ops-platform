@@ -1,13 +1,37 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
 
 // A tiny hash router: "#/lines/Red?metric=gaps" becomes segs ['lines','Red'] and params {metric:'gaps'}.
 // Hash routing means the site works on any static host without server settings, and
 // every view has a link you can share.
 
-const getHash = () => window.location.hash.replace(/^#/, '') || '/';
+const readHash = () => window.location.hash.replace(/^#/, '') || '/';
+const pageOf = (h) => h.split('?')[0].split('/').filter(Boolean)[0] || '';
+
+// One store for the whole app, so a page change is one update. When the page itself changes (not just
+// its query string, which arrow keys and filters change), the update runs inside a view transition:
+// the old page fades out and the new one rises in. Browsers without the API just swap instantly.
+let current = readHash();
+const listeners = new Set();
+const getHash = () => current;
+const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.addEventListener('hashchange', () => {
+  const next = readHash();
+  if (next === current) return;
+  const pageChanged = pageOf(next) !== pageOf(current);
+  const apply = () => {
+    current = next;
+    listeners.forEach((l) => l());
+  };
+  if (!pageChanged || !document.startViewTransition || reduced() || document.hidden) return apply();
+  const root = document.documentElement;
+  root.classList.add('vt-route');
+  const t = document.startViewTransition(() => flushSync(apply));
+  t.finished.finally(() => root.classList.remove('vt-route'));
+});
 const subscribe = (cb) => {
-  window.addEventListener('hashchange', cb);
-  return () => window.removeEventListener('hashchange', cb);
+  listeners.add(cb);
+  return () => listeners.delete(cb);
 };
 
 export function parseHash(hash) {
@@ -42,13 +66,13 @@ export function useQueryState() {
   const { segs, params } = useRoute();
   const update = useCallback(
     (changes) => {
-      const current = parseHash(getHash());
-      const next = Object.fromEntries(current.params.entries());
+      const now = parseHash(readHash());
+      const next = Object.fromEntries(now.params.entries());
       for (const [k, v] of Object.entries(changes)) {
         if (v == null || v === '') delete next[k];
         else next[k] = v;
       }
-      navigate(current.segs, next, { replace: true });
+      navigate(now.segs, next, { replace: true });
     },
     [],
   );

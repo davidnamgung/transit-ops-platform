@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { DataProvider, useData } from './lib/data.js';
 import { ThemeContext, useThemeState } from './lib/hooks.js';
 import { href, useRoute } from './lib/router.js';
@@ -14,6 +14,7 @@ import Method from './pages/Method.jsx';
 import Health from './pages/Health.jsx';
 import Print from './pages/Print.jsx';
 import PdfButton from './components/PdfButton.jsx';
+import Intro from './components/Intro.jsx';
 
 const NAV = [
   { id: '', label: 'Overview', path: [] },
@@ -30,6 +31,21 @@ function TopBar({ theme, toggleTheme }) {
   const { segs } = useRoute();
   const current = segs[0] || '';
   const isMac = typeof navigator !== 'undefined' && /Mac/.test(navigator.platform || '');
+  // The highlight pill slides to the current tab.
+  const listRef = useRef(null);
+  const [pill, setPill] = useState(null);
+  useLayoutEffect(() => {
+    const ul = listRef.current;
+    if (!ul) return undefined;
+    const measure = () => {
+      const a = ul.querySelector('.nav-link.on');
+      setPill(a ? { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight } : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(ul);
+    return () => ro.disconnect();
+  }, [current]);
   return (
     <header className="topbar">
       <div className="topbar-in">
@@ -38,7 +54,8 @@ function TopBar({ theme, toggleTheme }) {
           <span className="brand-name">Headway</span>
         </a>
         <nav aria-label="Main" className="topnav">
-          <ul>
+          {pill && <span className="nav-pill" aria-hidden="true" style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h }} />}
+          <ul ref={listRef}>
             {NAV.map((n) => (
               <li key={n.id}>
                 <a className={`nav-link${current === n.id ? ' on' : ''}`} href={href(n.path)} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a>
@@ -72,7 +89,7 @@ function TopBar({ theme, toggleTheme }) {
 function Routes({ model }) {
   const { segs } = useRoute();
   const page = segs[0] || '';
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [page]);
   switch (page) {
@@ -144,6 +161,7 @@ export default function App() {
         </main>
         {palette && !printing && <PaletteHost onClose={() => setPalette(false)} />}
         <TooltipLayer />
+        {!printing && <Intro />}
       </DataProvider>
     </ThemeContext.Provider>
   );

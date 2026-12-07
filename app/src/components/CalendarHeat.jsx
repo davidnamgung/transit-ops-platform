@@ -43,12 +43,12 @@ export default function CalendarHeat({ model, routeId, metricId = 'type', theme,
       const row = (i + offset) % 7;
       const r = arr[i];
       const rx = Math.min(3, cell / 4);
-      const common = { key: i, x: left + col * pitch, y: top + row * pitch, width: cell, height: cell, rx };
-      if (!r) cols[col].push(<rect {...common} className="cell cell-none" />);
-      else if (metricId === 'type') cols[col].push(<rect {...common} className={`cell t-${r.type}`} />);
+      const common = { x: left + col * pitch, y: top + row * pitch, width: cell, height: cell, rx };
+      if (!r) cols[col].push(<rect key={i} {...common} className="cell cell-none" />);
+      else if (metricId === 'type') cols[col].push(<rect key={i} {...common} className={`cell t-${r.type}`} />);
       else {
         const fill = metricColor(metric, r[metric.field], ramp);
-        cols[col].push(<rect {...common} className={fill ? 'cell' : 'cell cell-none'} style={fill ? { fill } : undefined} />);
+        cols[col].push(<rect key={i} {...common} className={fill ? 'cell' : 'cell cell-none'} style={fill ? { fill } : undefined} />);
       }
     }
     return cols;

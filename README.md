@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://davidnamgung.github.io/transit-ops-platform/"><img src="docs/images/01-story-hero.png" alt="The Headway website: a headline asking what happened on Boston's subway this year, above a grid of calendars with one square per day on each line" width="900"></a>
+  <a href="https://davidnamgung.github.io/transit-ops-platform/"><img src="images/00-overview-presentation.png" alt="Headway presentation: the project title and stack beside the dashboard on a laptop-size screen, a phone, and the 3D year-as-a-city chart" width="900"></a>
 </p>
 
 # Headway: a year of Boston subway service
@@ -31,18 +31,22 @@ I also tried to be honest about where the data misleads. The daily-rhythm chart 
 
 <table>
   <tr>
-    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/"><img src="docs/images/03-storm-recovery.png" alt="A chart of the share of long gaps between trains on four lines around the snowiest day of the year, with a table of how many days each took to recover"></a><br><sub><b>Snow and recovery.</b> Every chart states its point, says how to read it, and says what it shows.</sub></td>
-    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/explore"><img src="docs/images/04-explore-calendar.png" alt="A calendar of one line's year with one square per day, colored by what kind of day it was, with weekend closures appearing as pairs of squares"></a><br><sub><b>Explore every day.</b> One square per day, so a weekend closure shows up as a pair of squares.</sub></td>
+    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/"><img src="images/03-year-as-a-city.png" alt="A 3D chart with one row of blocks per subway line and one block per day; block height is the share of long gaps and color marks closures, disruptions and schedule gaps"></a><br><sub><b>The year as a city.</b> Every line on every day, with the snowstorm and the Orange Line closure called out.</sub></td>
+    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/"><img src="images/05-story-in-seven-stops.png" alt="The story rail: numbered stops, the first showing that most days were ordinary beside each line's split of normal and exceptional days"></a><br><sub><b>The story in seven stops.</b> Every number is computed from the data, never typed in.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/"><img src="docs/images/05-unmatched-trips.png" alt="A table of months by line showing the share of trips not in the published schedule, with the Red Line reaching 75 percent in July"></a><br><sub><b>Trips outside the schedule.</b> Where and when unmatched trips piled up.</sub></td>
-    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/"><img src="docs/images/06-daily-rhythm.png" alt="A chart of the share of long gaps by hour of the day on dry weekdays for each line, with the overnight spike explained in the text"></a><br><sub><b>A normal day.</b> Including the caution about the overnight spike.</sub></td>
+    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/explore"><img src="images/08-explore.png" alt="Calendars for every line with one square per day, colored by what kind of day it was"></a><br><sub><b>Explore every day.</b> One square per day, so a weekend closure shows up as a pair of squares.</sub></td>
+    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/episodes"><img src="images/10-episodes.png" alt="A timeline of every closure, disruption and schedule-gap episode on each line across the year"></a><br><sub><b>Episodes.</b> Runs of days when a line was not normal, and how each was labeled.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/weather"><img src="images/11-weather.png" alt="A grid of long-gap share by hour of day and weather type, from dry to snow"></a><br><sub><b>Weather.</b> How rain and snow change service, with thin cells left blank.</sub></td>
+    <td width="50%"><a href="https://davidnamgung.github.io/transit-ops-platform/#/health"><img src="images/12-platform-health.png" alt="The platform health page: a Healthy status, the last run, and one square per day for whether the pipeline ran and passed"></a><br><sub><b>Platform health.</b> The pipeline's own run history, live from GitHub.</sub></td>
   </tr>
 </table>
 
 ## More than an analysis
 
-<p align="center"><img src="docs/images/09-architecture.png" alt="Diagram of the daily pipeline: public data is downloaded, built into a warehouse, checked, and exported. If the checks pass the site is published; if they fail a Discord alert is sent and the previous site stays online. Either way the run is added to a health history." width="900"></p>
+<p align="center"><img src="images/13-method-pipeline.png" alt="The Method page: the pipeline at a glance, from public sources through raw files, staging, intermediate tables and marts to the small JSON files the site reads" width="900"></p>
 
 - **It runs itself.** A schedule on GitHub's free computers does everything every morning. Saved downloads make a normal run take about a minute, against 276 seconds from nothing.
 - **It fails safely.** A run that fails any check publishes nothing, so bad numbers never reach the site.
@@ -50,6 +54,8 @@ I also tried to be honest about where the data misleads. The daily-rhythm chart 
 - **It is observable.** Discord alerts, a public [Platform Health page](https://davidnamgung.github.io/transit-ops-platform/#/health) fed by a run history, a [runbook](docs/runbook.md), and a [failure drill with a written postmortem](docs/postmortem-2026-11-drill.md) I ran end to end.
 - **It is reproducible.** For the same data, the daily and hourly tables produced identical checksums on a Mac (ARM, 8 threads) and on Linux (x86, 1 thread).
 - **It is hardened.** One run at a time, time limits, least-privilege permissions per job, every outside action pinned to an exact commit, and Dependabot proposing updates after a two-week wait.
+
+<p align="center"><img src="images/14-mobile-presentation.png" alt="Headway on three phones: the year as a city, the overview headline and numbers, and the planned-work story stop" width="420"></p>
 
 ## Built with
 

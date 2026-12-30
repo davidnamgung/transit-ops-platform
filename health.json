@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "repository": "davidnamgung/transit-ops-platform",
- "updated_utc": "2026-12-29T17:13:37+00:00",
+ "updated_utc": "2026-12-30T16:59:24+00:00",
  "runs": [
   {
    "run_id": "43960694573",
@@ -4703,6 +4703,102 @@
    },
    "error_tail": [],
    "run_url": "https://github.com/davidnamgung/transit-ops-platform/actions/runs/52572005002"
+  },
+  {
+   "run_id": "52797079109",
+   "trigger": "schedule",
+   "started_utc": "2026-12-30T16:58:07+00:00",
+   "finished_utc": "2026-12-30T16:58:55+00:00",
+   "duration_sec": 47.6,
+   "status": "success",
+   "failed_stage": null,
+   "stages": [
+    {
+     "name": "download/trips",
+     "status": "ok",
+     "seconds": 4.4
+    },
+    {
+     "name": "download/weather",
+     "status": "ok",
+     "seconds": 0.7
+    },
+    {
+     "name": "download/alerts",
+     "status": "ok",
+     "seconds": 0.6
+    },
+    {
+     "name": "download/stations",
+     "status": "ok",
+     "seconds": 2.5
+    },
+    {
+     "name": "build/warehouse",
+     "status": "ok",
+     "seconds": 37.2
+    },
+    {
+     "name": "check/staging",
+     "status": "ok",
+     "seconds": 1.1
+    },
+    {
+     "name": "check/marts",
+     "status": "ok",
+     "seconds": 0.8
+    },
+    {
+     "name": "check/alerts",
+     "status": "ok",
+     "seconds": 0.1
+    },
+    {
+     "name": "check/freshness",
+     "status": "ok",
+     "seconds": 0.0
+    },
+    {
+     "name": "export/app files",
+     "status": "ok",
+     "seconds": 0.1
+    }
+   ],
+   "checks": {
+    "staging": {
+     "passed": 12,
+     "warnings": 1,
+     "failures": 0
+    },
+    "marts": {
+     "passed": 8,
+     "warnings": 1,
+     "failures": 0
+    },
+    "alerts": {
+     "passed": 7,
+     "warnings": 0,
+     "failures": 0
+    }
+   },
+   "freshness": {
+    "newest_service_date": "2026-12-23",
+    "age_days": 7,
+    "max_age_days": 12
+   },
+   "facts": {
+    "stop_events": 14781900,
+    "kept_events": 14761737,
+    "alerts": 23187,
+    "line_days": 2819,
+    "episodes": 92,
+    "first_service_date": "2025-12-24",
+    "last_service_date": "2026-12-23",
+    "days_with_data": 353,
+    "days_without_data": 12
+   },
+   "error_tail": [],
+   "run_url": "https://github.com/davidnamgung/transit-ops-platform/actions/runs/52797079109"
   }
  ]
 }
